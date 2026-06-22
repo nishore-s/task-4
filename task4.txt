@@ -1,0 +1,10 @@
+create database database5;
+use database5;
+create table employee(empid int,empname varchar(30),salary int,deptid int);
+insert into employee values(1,'nishore',50000,10),(2,'kishore',60000,20),(3,'david',45000,10),(4,'saran',70000,30);
+drop database database5;
+create table department(deptid int,deptname varchar(30));
+insert into department values(10,'hr'),(20,'it'),(30,'finance');
+select deptname from department d where exists(select * from employee e where e.deptid=d.deptid);
+select empname from employee where salary > all (select salary from employee where deptid=10);
+select empname from employee where salary> any (select salary from employee where deptid=10);
